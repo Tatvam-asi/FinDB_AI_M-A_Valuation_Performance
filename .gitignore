@@ -1,0 +1,92 @@
+# --- Secrets and credentials (never commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+.claude/settings.local.json
+# private-split encryption passphrase (kept outside git)
+.opiniobench_key
+*.passphrase
+
+# --- Python environments and caches ---
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# --- Project-local tooling (uv binary, uv cache, managed Python) ---
+.tools/
+.cache/
+
+# --- Raw documents and large data (never commit filings or big tables) ---
+data/raw/
+data/filings/
+data/work/
+*.sqlite
+*.sqlite-*
+*.duckdb
+*.parquet
+tests/fixtures/release/
+logs/
+*.log
+
+# --- Held-out and licensed splits: NEVER in git (contamination control) ---
+# Only the public split and manifests/checksums are tracked.
+dataset/build/
+dataset/private/
+dataset/test/
+dataset/validation/
+dataset/**/test*.jsonl
+dataset/**/validation*.jsonl
+releases/**/*.enc
+releases/**/*.tar*
+releases/**/private/
+
+# Lock file of `ob split` (config/split_ledger.json itself is tracked)
+config/split_ledger.json.lock
+
+# Per-row report detail can contain answers to held-out tasks
+reports/private/
+
+# --- Model runs: raw transcripts, sandboxes and caches ---
+runs/sandboxes/
+runs/cache/
+runs/raw/
+runs/ledger.json
+runs/ledger.json.lock
+# --limit smoke tests: never ranked, per-task rows can hold held-out answers
+runs/limited/
+runs/cache_only/
+runs/not_run/
+runs/**/transcripts/
+
+# --- Generated outputs (rebuilt by one command) ---
+site/build/
+paper/build/
+
+# --- OS / editor ---
+.DS_Store
+.idea/
+.vscode/
+
+# Review packet contains private-split reference answers
+review/packet/
+review/responses.csv
+review/archive/
+review/codex/
+
+# Zenodo upload bundle (built locally; not tracked)
+zenodo/
+
+# Local pre-rebuild backups of dataset/, releases/ and reports/ (newest 3 kept)
+.backups/

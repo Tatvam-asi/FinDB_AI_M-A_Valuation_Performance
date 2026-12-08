@@ -1,0 +1,18 @@
+#!/bin/sh
+# Project-local uv wrapper.
+#
+# Keeps uv's cache, managed Python installs and tool shims inside this project
+# folder (all gitignored) so nothing is written to the user's home directory.
+# If uv is installed globally you can use plain `uv` instead; this wrapper
+# exists because the build machine had no uv.
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+export UV_CACHE_DIR="$ROOT/.cache/uv"
+export UV_PYTHON_INSTALL_DIR="$ROOT/.tools/python"
+export UV_PYTHON_BIN_DIR="$ROOT/.tools/bin"
+export UV_TOOL_DIR="$ROOT/.tools/uv-tools"
+export UV_TOOL_BIN_DIR="$ROOT/.tools/bin"
+export UV_PYTHON_PREFERENCE=only-managed
+if [ -x "$ROOT/.tools/bootstrap/bin/uv" ]; then
+  exec "$ROOT/.tools/bootstrap/bin/uv" "$@"
+fi
+exec uv "$@"

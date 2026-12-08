@@ -1,0 +1,15 @@
+{
+  "model": "gpt-6-astra-api",
+  "kind": "api",
+  "track": "section",
+  "split": "public",
+  "run_id": "20261117T150324Z",
+  "model_requested": "gpt-6-astra",
+  "prompt_version": "0.3.0",
+  "release_version": "0.1.0",
+  "synthetic_fixture": false,
+  "label": "clean API result",
+  "status": "not run",
+  "reason": "OPENAI_API_KEY is not set",
+  "n_tasks": 0
+}
